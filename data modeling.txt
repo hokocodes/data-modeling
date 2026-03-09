@@ -1,0 +1,244 @@
+conceptual data modeling
+designing stage, entities and relationships
+
+logical data modeling
+ok ,where is the cx table, cxid cxname
+
+physical data modeling
+how to store the data in database
+what data types required
+
+examples
+conceptual: identify entities, relationships
+logical: define attributes and particular keys in table
+physical: define normalization, indexing, partitioning, every key attribute
+
+take data, perform conceptual, logical, physical
+
+different techniques in data modeling
+company
+:- department
+ :- employee 
+
+graph based structures
+
+relationship data model
+primary keys, foreign keys
+rows and columns
+
+er model (entity relationship)
+defining entities, attributes, relationships
+
+dimensional data model
+fast querying, only focus on fq
+facts and dimensions
+facts r always numerical values, whatever you are querying you store in facts tables
+dimensions, all the details related to customer
+2 schemas using. star schema or snowflake schema
+
+thi sis what we r focusing on all other models not 
+
+graph data model
+graph data engineer
+edges, nodes
+social networking
+
+dimensional modeling
+faster query performance
+reporting and analytics
+facts and dimensions
+3 keywords: facts and dimensions, fast query performance, reporting analytics
+facts are measurable quantitative data stored in fact table
+directly queries no requirement to go an do the query
+if dont store facts in fact table theres a dashboard every sec it will query making it slow. store in fact table to query rather than compute every time
+
+key characteristics of facts
+numeric values
+foreign keys
+take all primary keys and store in the fact table
+what is customer name, address, other details, get from dimensional table, join the fact with the dimensional model, get keys, keys stored in fact table
+
+granularity level
+am i storing in the fact table
+am i focusing on monthly sales
+per customer, per order, per transaction
+define detail level of fact table
+then insert detail into fact table
+
+queries being done in fact table itself
+facts import due to business insights and reporting
+
+assignment, go research about additivity in facts and talk about it
+
+if you have too many nulls in fact tables
+in dashboard, reporting, alot of unnecessary
+
+delayed transaction, sale recorded but revenue data not yet available
+example: sales amount = Null when payment pending
+
+data processing times 
+
+metrics
+
+how you handle null is important
+
+replace nulls with 0 but dont do for every use case
+
+forward filling or backward filling for null values
+preoccupy data with before and forward values
+
+exclude null values before taking values into consideration
+
+factless fact table
+no computed values here
+
+ytd to facts in dimensional modeling
+finding out values for a specific year
+helps in analytics reporting for that year
+adding up value and displaying in the dashboard
+my dashboard is always updated
+
+different types of facts
+transactional fact table
+every individual transaction put in the fact table
+each row represent single event
+recording every event
+insert only
+
+data warehouses are only inserting
+
+example
+ecommerce sales table tracking each order on website
+
+periodic snapshot table
+storing aggregated data 
+daily
+keep one snapshot the entire day
+aggregate into periodic summaries
+daily store sales summary table so create snapshot
+
+accumulating snapshot fact table
+snapshotted 
+update records
+ex: loan tracking
+
+one particular dimension
+date dimension
+for every particular date tries to store month day year
+
+what are best practices to design your fact table
+choose best facts based on business
+partition by date, region you have to define
+index foreign keys to link to fact table
+
+business process
+understand business requirement and analysis needed here
+
+how many sales occurred in each store per day
+periodic snapshot
+
+define granularity of fact table
+
+need to compute daily amount of sales
+discount applied in fact table
+
+how to link fact table to other dimensions
+data dimension
+product
+customer
+or stored
+
+what kind of relationship you have between fact and dimensions
+
+handle fact table additivity
+
+handle missing null values again
+
+partition and index for performance
+
+implement etl process
+map data warehouse to entirety of process
+
+test and validate fact table
+
+surrogate key
+
+natural key
+come from source system (primary key)
+might chnge over time
+not always unique
+
+diff types of dimensions
+
+1 conformed dimension
+multiple facts
+3-4 fact tables and data is used in every fact tables
+customer dimensions used in both sales fact and support facts
+
+2 role playing dimension
+date dimension: order date, shipment date, payment date
+
+3 slowly changing dimension
+type 2 
+type 3 prev n curr
+
+junk dimension
+low cardinality fields/attributes
+
+degenerate dimension
+ex: order #
+
+6 date dimension
+have in every single business use case
+is holiday
+
+nulls in dimension table
+how handle
+have default values
+unknown/default values like -9999
+usually create placeholder record with negative values
+
+hierarchies
+balanced
+continent -> country -> state -> city
+unbalanced
+ceo > vp > manager > employee
+can have relationships with any column
+ragged
+similar to unbalance but some levels have ordered relationships
+recursive
+dependency on ceo and manager
+
+schemas
+star
+snowflake
+galaxy
+
+why do i have to go over the snowflake schema then the star schema. why do i have normalize the dimensions. business use case for snowflake schema.
+why cant i have city  and country in same table
+
+galaxy schema
+multiple fact tables
+share same dims
+
+step 1 business requirements
+step 2 which 
+step 3 which schema, facts and dimensions
+step 4 facts and dimensions
+step 5 schema selection
+step 7 pipeline considerations
+	etl or elt
+	if elt: load and transformed, data is not transformed, then do transformations, then think about facts and dimensions in the end
+step 8 final reporting business insights
+
+take 1 kind of data
+start wit conceptual data model
+find entities
+logical model
+create er diagram
+go over physical model
+what is the relationship one to many or what
+after try to create business use case
+try to create dimensions and fact tables type 1 type 2 type 3 and justify answer
+create entire dimensional modeling for your use case 
+

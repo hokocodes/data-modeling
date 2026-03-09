@@ -1,0 +1,43 @@
+database custoers
+
+cust id cust name cust add pphone number -----> data warehouse
+
+scd types
+slowly chanding dimension
+typo 0 - never updates
+
+type 1 - updates
+
+cust id cust name cust add
+1           a         abc
+2           b         fgh    ----------> changed value
+warehouse 
+
+cust id cust name cust add
+1           a         abc
+2           b         dcf -----> changed also to fgh
+
+surrogate key      dimension -----> surrogate key    unique key that she generate
+type 2 - not update, insert new value, is current, is valid, usually used, from and to dates
+
+cust id cust name cust add  iscurrent   from date       to date
+1           a         abc    y           insertdate      ----
+2           b         dcf    n		 insertdate	 currdate
+2           b         fgh    y		 currdate	 ----
+
+
+type 3 - only store previous values and curr values
+
+cust id cust name prev add   cur add
+1           a         abc       abc
+2           b         dcf       fgh
+
+
+type 4
+hybrid
+data type 0 for dob
+
+that is y we require surrogate key used as primary key
+
+
+

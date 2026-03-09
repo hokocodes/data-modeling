@@ -1,0 +1,36 @@
+full load
+
+db --- warehouse
+
+sql server 
+today ----- upload timestamp ----today
+
+
+
+
+incremental loads
+
+check my timestamp
+
+yesterday - timestamp --> 24 hrs data ---warehouse
+24, 3, 10 hrs
+
+
+cdc change data capture  ----DMS 
+dbsm time
+
+source
+oracle
+
+few dbs with sensitive data that doesn't allow u detect change from source site
+
+detect change from particular source
+
+grab only updated data
+
+gb tb pb
+
+not do everyday create network errors
+
+
+
